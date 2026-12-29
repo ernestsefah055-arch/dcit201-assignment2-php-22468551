@@ -17,7 +17,8 @@ Run from the repository root (or from inside PhpStorm's Terminal):
 - Difference between private and readonly: private restricts visibility so only code inside StudentRecord can read or write the property. readonly restricts reassignment after initialization-it can be set once (for example, in the constructor) and cannot be overwritten afterward.
 - Why $studentId is public readonly while $scores is private: External callers need to read a student's ID without mutating it, whereas $scores stays private so scores can only enter through addScore() (enforcing course-code formatting, 0–100 bounds, and duplicate checks)
 
-# OUTPUT FOR q1-encapsulation
+## **OUTPUT FOR q1-encapsulation**
+
 Student: Ernest Sefah Agyapong (22468551)
 bool(true)
 bool(true)
@@ -49,6 +50,21 @@ Milk expired? yes
 Phone after 10% discount: Iphone 11 (SP-100) - GHS 4320.00 | Warranty: 24 months | Storage: 256GB
 bool(true)
 Direct parent of SmartPhone: ElectronicItem
+
+
+# README NOTES FOR q3-polymorphism
+- How checkout() produces different results without changing: checkout(PaymentMethod $method, float $amount) depends on the PaymentMethod interface. At runtime, PHP uses dynamic dispatch to invoke whichever concrete getName() and getFee() implementation the passed object provides.
+
+- Supporting a gift voucher payment: Add a new GiftVoucherPayment implements PaymentMethod class implementing getName() and getFee(). You do not need to modify checkout() or any existing payment classes.
+
+**OUTPUT FOR q3** 
+- Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+  Amount: GHS 200.00 | Method: Card ending in 4444 | Fee: GHS 5.00 | Total: GHS 205.00
+  Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+  Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+  Total fees: GHS 10.50
+  Invalid phone rejected: Phone must be 10 digits starting with 0.
+
 
 
 
