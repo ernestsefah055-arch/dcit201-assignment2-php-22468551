@@ -68,4 +68,42 @@ Direct parent of SmartPhone: ElectronicItem
 
 
 
+# README NOTES FOR q4-abstraction
+- final export() vs abstract methods: export() is final so every exporter follows the same header → rows → footer order; formatHeader() and formatRow() are abstract so each exporter writes its own format.
+
+- ***Interface vs abstract class vs trait:***
+Interface (Exportable): The required methods/contract.
+
+Abstract class (ReportExporter): Shared data ($title, $date), default footer, and the final export flow.
+
+Trait (Timestampable): Reusable stamp() helper mixed into the class.
+
+
+## OUTPUT FOR q4
+student,score
+Pearl,91
+Ernest,78
+Esi,84
+Records: 3 | Generated on 2026-12-28
+
+# Lab 1 Scores
+
+| student | score |
+| --- | --- |
+| Pearl | 91 |
+| Ernest | 78 |
+| Esi | 84 |
+
+Records: 3 | Generated on 2026-12-28
+
+Saved CSV: C:\Users\User\Downloads\dcit201-assignment2-php-22468551\q4-abstraction/output/scores.csv
+Saved MD:  C:\Users\User\Downloads\dcit201-assignment2-php-22468551\q4-abstraction/output/scores.md
+Cannot instantiate ReportExporter: Cannot instantiate abstract class ReportExporter
+
+
+
+***AI USAGE***
+I used AI to help me brainstorm my method implementations, however I wrote the code myself.I also used it to draft some of my readme notes. 
+
+
 

@@ -7,8 +7,8 @@ require_once __DIR__ . '/MarkdownExporter.php';
 require_once __DIR__ . '/saveReport.php';
 
 $rows = [
-    ['student' => 'Ama', 'score' => 91],
-    ['student' => 'Kofi', 'score' => 78],
+    ['student' => 'Pearl', 'score' => 91],
+    ['student' => 'Ernest', 'score' => 78],
     ['student' => 'Esi', 'score' => 84],
 ];
 
